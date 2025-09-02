@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sythware - Premium Roblox Cheats</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #ffffff;
+            --accent: #6366f1;
+            --accent-dark: #4f46e5;
+            --dark: #111827;
+            --darker: #070708;
+            --light: #f9fafb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray: #9ca3af;
+            --gray-light: #e5e7eb;
+            --card-bg: rgba(17, 24, 39, 0.8);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Header & Navigation */
+        header {
+            width: 100%;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .spinning-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--accent), var(--accent-dark), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 8s linear infinite;
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .spinning-logo img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--secondary), var(--gray-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+        
+        nav a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px 80px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin: 20px 0;
+            background: linear-gradient(to right, var(--secondary), var(--gray-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        
+        .tagline {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            color: var(--gray);
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        /* Pricing Section */
+        .pricing-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--accent), var(--accent-dark));
+        }
+        
+        .pricing-card.popular {
+            transform: scale(1.03);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25), 0 0 30px rgba(99, 102, 241, 0.1);
+        }
+        
+        .pricing-card.popular::after {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: 15px;
+            right: -34px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 35px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        
+        .pricing-card.popular:hover {
+            transform: scale(1.03) translateY(-5px);
+        }
+        
+        .plan-name {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .price {
+            font-size: 3.2rem;
+            margin: 20px 0;
+            color: white;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+        }
+        
+        .price-currency {
+            font-size: 1.5rem;
+            margin-right: 5px;
+            color: var(--gray);
+        }
+        
+        .price-period {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-left: 5px;
+            font-weight: 400;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .features-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            color: var(--gray-light);
+        }
+        
+        .features-list li i {
+            color: var(--success);
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .buy-btn {
+            background: linear-gradient(to right, var(--accent), var(--accent-dark));
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+            width: 100%;
+            letter-spacing: 0.5px;
+        }
+        
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.2);
+        }
+        
+        .buy-btn:active {
+            transform: translateY(1px);
+        }
+        
+        /* Games Section */
+        .games-section {
+            width: 100%;
+            margin: 80px 0;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent), var(--accent-dark));
+            border-radius: 2px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+        
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+        
+        .status {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .status::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .working {
+            background: var(--success);
+            box-shadow: 0 0 15px var(--success);
+        }
+        
+        .working::after {
+            background: var(--success);
+            opacity: 0.5;
+        }
+        
+        .updating {
+            background: var(--warning);
+            box-shadow: 0 0 15px var(--warning);
+        }
+        
+        .updating::after {
+            background: var(--warning);
+            opacity: 0.5;
+        }
+        
+        .not-working {
+            background: var(--danger);
+            box-shadow: 0 0 15px var(--danger);
+        }
+        
+        .not-working::after {
+            background: var(--danger);
+            opacity: 0.5;
+        }
+        
+        /* Why Use Section */
+        .why-use {
+            width: 100%;
+            padding: 80px 20px;
+            background: rgba(17, 24, 39, 0.5);
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .why-use-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        
+        .why-use-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+            color: var(--gray);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px 25px;
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .feature-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        /* Comparison Section */
+        .comparison-section {
+            width: 100%;
+            padding: 80px 20px;
+            margin: 40px 0;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .comparison-table th {
+            background: rgba(0, 0, 0, 0.3);
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .comparison-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .checkmark {
+            color: var(--success);
+            font-size: 1.5rem;
+        }
+        
+        .xmark {
+            color: var(--danger);
+            font-size: 1.5rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            width: 100%;
+            padding: 80px 20px;
+            background: rgba(17, 24, 39, 0.5);
+            margin: 40px 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: var(--gray-light);
+            position: relative;
+        }
+        
+        .testimonial-text:before {
+            content: """;
+            font-size: 4rem;
+            color: var(--accent);
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--accent), var(--accent-dark));
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            width: 100%;
+            padding: 80px 20px;
+            max-width: 800px;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 20px;
+        }
+        
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--secondary);
+            padding: 10px 0;
+        }
+        
+        .faq-answer {
+            color: var(--gray);
+            line-height: 1.6;
+            padding: 10px 0;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 80px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            width: 100%;
+            padding: 60px 20px 40px;
+            border-top: 1px solid var(--card-border);
+            background: rgba(8, 8, 8, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            text-align: left;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            color: var(--gray);
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid var(--card-border);
+            width: 100%;
+            color: var(--gray);
+        }
+        
+        /* Animations */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            70% { transform: scale(2.5); opacity: 0; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            
+            .pricing-card.popular:hover {
+                transform: translateY(-5px);
+            }
+            
+            .pricing-card.popular::after {
+                font-size: 0.7rem;
+                right: -38px;
+                padding: 4px 35px;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .footer-column {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="spinning-logo">
+                    <img src="https://media.discordapp.net/attachments/1412541654300360886/1412545694715215884/raw_1.png?ex=68b8af31&is=68b75db1&hm=d55db21e89433165489bcbef681110a2d8714a32c2a1f31feb4b23d2251d9fc6&=&format=webp&quality=lossless&width=768&height=768" alt="Sythware Logo">
+                </div>
+                <div class="logo-text">SYTHWARE</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#games">Games</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#why-use">Features</a></li>
+                    <li><a href="#comparison">Comparison</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <section class="hero">
+            <h1>Experience The Best Roblox Cheat</h1>
+            <p class="tagline">Sythware provides <span class="highlight">premium gaming cheats</span> for your favorite Roblox experiences. Get the competitive edge with our advanced features.</p>
+            
+            <div class="pricing-section" id="pricing">
+                <div class="pricing-card popular">
+                    <h2 class="plan-name">Lifetime Access</h2>
+                    <div class="price">
+                        <span class="price-currency">$</span>5<span class="price-period">one-time</span>
+                    </div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Permanent access to all features</li>
+                        <li><i class="fas fa-check-circle"></i> Priority support</li>
+                        <li><i class="fas fa-check-circle"></i> Early access to new games</li>
+                        <li><i class="fas fa-check-circle"></i> Regular updates</li>
+                        <li><i class="fas fa-check-circle"></i> No hidden fees</li>
+                    </ul>
+                    <button class="buy-btn">BUY NOW</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="games-section" id="games">
+            <h2 class="section-title">Supported Games</h2>
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="status working"></div>
+                    <div class="game-name">Hoopz</div>
+                </div>
+                <div class="game-card">
+                    <div class="status updating"></div>
+                    <div class="game-name">Football Fusion 2</div>
+                </div>
+                <div class="game-card">
+                    <div class="status not-working"></div>
+                    <div class="game-name">Murder Mystery 2</div>
+                </div>
+                <div class="game-card">
+                    <div class="status not-working"></div>
+                    <div class="game-name">Ink Game</div>
+                </div>
+                <div class="game-card">
+                    <div class="status working"></div>
+                    <div class="game-name">The Rake REMASTERED</div>
+                </div>
+                <div class="game-card">
+                    <div class="status working"></div>
+                    <div class="game-name">Arcade Basketball</div>
+                </div>
+                <div class="game-card">
+                    <div class="status working"></div>
+                    <div class="game-name">The Strongest Battlegrounds</div>
+                </div>
+                <div class="game-card">
+                    <div class="status working"></div>
+                    <div class="game-name">Evade</div>
+                </div>
+                <div class="game-card">
+                    <div class="status working"></div>
+                    <div class="game-name">Da Hood</div>
+                </div>
+                <div class="game-card">
+                    <div class="status working"></div>
+                    <div class="game-name">Basketball Stars 3</div>
+                </div>
+                <div class="game-card">
+                    <div class="status working"></div>
+                    <div class="game-name">99 Nights in the Forest</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="why-use" id="why-use">
+            <h2 class="why-use-title">Why Use Sythware?</h2>
+            <p class="why-use-subtitle">Every reason to choose Sythware, none to doubt it.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-desc">Our cheats are optimized for performance with minimal impact on your system.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="feature-title">Undetectable</h3>
+                    <p class="feature-desc">Advanced anti-detection systems keep your account safe and secure.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h3 class="feature-title">Frequent Updates</h3>
+                    <p class="feature-desc">We update our cheats within hours of game patches to ensure compatibility.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-gamepad"></i></div>
+                    <h3 class="feature-title">Wide Game Support</h3>
+                    <p class="feature-desc">We support more Roblox games than any other cheat provider.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="comparison-section" id="comparison">
+            <h2 class="section-title">Sythware vs. The Competition</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Sythware</th>
+                        <th>Others</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Price</td>
+                        <td><span class="checkmark">✔</span> $5 Lifetime</td>
+                        <td><span class="xmark">✖</span> Really expensive</td>
+                    </tr>
+                    <tr>
+                        <td>Support</td>
+                        <td><span class="checkmark">✔</span> 24/7 Quick Response</td>
+                        <td><span class="xmark">✖</span> Bad, slow support</td>
+                    </tr>
+                    <tr>
+                        <td>Installation</td>
+                        <td><span class="checkmark">✔</span> Simple & Easy</td>
+                        <td><span class="xmark">✖</span> Complicated install process</td>
+                    </tr>
+                    <tr>
+                        <td>Game Support</td>
+                        <td><span class="checkmark">✔</span> Supports The Games You Need</td>
+                        <td><span class="xmark">✖</span> Doesn't support most games</td>
+                    </tr>
+                    <tr>
+                        <td>Updates</td>
+                        <td><span class="checkmark">✔</span> Fast & Frequent</td>
+                        <td><span class="xmark">✖</span> Slow Updates</td>
+                    </tr>
+                    <tr>
+                        <td>Script Support</td>
+                        <td><span class="checkmark">✔</span> Supports 99.99% of Scripts</td>
+                        <td><span class="xmark">✖</span> Limited script support</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section class="testimonials">
+            <h2 class="section-title">What Gamers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Sythware completely transformed my gaming experience. The advantages are incredible and the setup was super easy!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <div class="author-name">Anonymous</div>
+                            <div class="author-title">Pro Gamer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Best $5 I've ever spent on gaming. The lifetime access is an incredible deal for all the features you get.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <div class="author-name">Anonymous</div>
+                            <div class="author-title">Competitive Player</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The regular updates keep Sythware working perfectly even after game patches. The devs are always on top of things!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <div class="author-name">Anonymous</div>
+                            <div class="author-title">Streamer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="faq-section" id="faq">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">Is Sythware detectable? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Sythware uses advanced anti-detection technology to ensure your account remains safe. We regularly update our software to stay ahead of game detection systems.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">How do I get access after purchasing? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">After completing your purchase, you'll receive an email with download instructions and your unique license key. The process takes only a few minutes.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">What if a game I play isn't supported? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">We're constantly adding support for new games. You can request games through our Discord server, and our team will prioritize popular requests.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Do you offer refunds? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">We do not offer refunds as all sales are final. Please ensure our software meets your needs before purchasing.</div>
+            </div>
+        </section>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sythware</h3>
+                    <p>Premium gaming cheats for your favorite Roblox experiences.</p>
+                    <div class="social-links">
+                        <a href="https://discord.gg/sythware" target="_blank"><i class="fab fa-discord"></i></a>
+                        <a href="https://www.youtube.com/@Coreyraps" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#">Sythware for Windows</a></li>
+                        <li><a href="#">Sythware for Mac</a></li>
+                        <li><a href="#">Mobile Version (Beta)</a></li>
+                        <li><a href="#">Game Presets</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">System Requirements</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 Sythware. All rights reserved. This product is not affiliated with Roblox Corporation or any game developers.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Purchase simulation
+        function simulatePurchase() {
+            const overlay = document.createElement('div');
+            overlay.style.position = 'fixed';
+            overlay.style.top = '0';
+            overlay.style.left = '0';
+            overlay.style.width = '100%';
+            overlay.style.height = '100%';
+            overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.95)';
+            overlay.style.display = 'flex';
+            overlay.style.justifyContent = 'center';
+            overlay.style.alignItems = 'center';
+            overlay.style.zIndex = '1000';
+            overlay.style.flexDirection = 'column';
+            overlay.style.gap = '20px';
+            
+            const message = document.createElement('div');
+            message.style.color = 'white';
+            message.style.fontSize = '2rem';
+            message.style.textAlign = 'center';
+            message.innerHTML = 'Redirecting to secure checkout...';
+            
+            const spinner = document.createElement('div');
+            spinner.style.width = '50px';
+            spinner.style.height = '50px';
+            spinner.style.border = '5px solid rgba(255, 255, 255, 0.3)';
+            spinner.style.borderRadius = '50%';
+            spinner.style.borderTop = '5px solid var(--accent)';
+            spinner.style.animation = 'spin 1s linear infinite';
+            
+            overlay.appendChild(message);
+            overlay.appendChild(spinner);
+            document.body.appendChild(overlay);
+            
+            // Simulate redirect after 3 seconds
+            setTimeout(() => {
+                message.innerHTML = 'Purchase completed!<br><span style="font-size: 1rem;">Thank you for your purchase.</span>';
+                spinner.style.display = 'none';
+                
+                const closeBtn = document.createElement('button');
+                closeBtn.textContent = 'Continue';
+                closeBtn.style.padding = '10px 30px';
+                closeBtn.style.background = 'var(--accent)';
+                closeBtn.style.color = 'white';
+                closeBtn.style.border = 'none';
+                closeBtn.style.borderRadius = '50px';
+                closeBtn.style.cursor = 'pointer';
+                closeBtn.style.marginTop = '20px';
+                closeBtn.onclick = function() {
+                    document.body.removeChild(overlay);
+                };
+                
+                overlay.appendChild(closeBtn);
+            }, 3000);
+        }
+        
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    answer.style.display = 'block';
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+        });
+        
+        // Pause animation on hover
+        const logo = document.querySelector('.spinning-logo');
+        logo.addEventListener('mouseenter', () => {
+            logo.style.animationPlayState = 'paused';
+        });
+        
+        logo.addEventListener('mouseleave', () => {
+            logo.style.animationPlayState = 'running';
+        });
+        
+        // Buy now button functionality
+        document.querySelector('.buy-btn').addEventListener('click', simulatePurchase);
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 1s forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all feature cards and game cards
+        document.querySelectorAll('.feature-card, .game-card, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
